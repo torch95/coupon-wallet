@@ -1,66 +1,54 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import Header from "@/components/layout/Header";
+import CouponCard from "@/components/coupon/CouponCard";
+import { useCoupons } from "@/context/CouponContext";
+import { useState } from "react";
 
 export default function Home() {
+  const { coupons } = useCoupons();
+  const [filter, setFilter] = useState<'active' | 'used' | 'expired'>('active');
+
+  // Sort: Imminent expiry first
+  const sortedCoupons = [...coupons]
+    .filter(c => c.status === filter)
+    .sort((a, b) => new Date(a.expiryDate).getTime() - new Date(b.expiryDate).getTime());
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="container pb-20">
+      <Header
+        title="My Wallet"
+        rightAction={
+          <button className="text-sm font-medium text-primary">Filter</button>
+        }
+      />
+
+      <div className="flex gap-2 my-4 overflow-x-auto pb-2 scrollbar-hide">
+        {(['active', 'used', 'expired'] as const).map((status) => (
+          <button
+            key={status}
+            onClick={() => setFilter(status)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${filter === status
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
+              }`}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            {status.charAt(0).toUpperCase() + status.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {sortedCoupons.length > 0 ? (
+          sortedCoupons.map((coupon) => (
+            <CouponCard key={coupon.id} coupon={coupon} />
+          ))
+        ) : (
+          <div className="text-center py-10 text-muted-foreground">
+            <p>No {filter} coupons found.</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
