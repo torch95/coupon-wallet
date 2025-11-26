@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { Menu, Bell } from "lucide-react";
 
 interface HeaderProps {
     title?: string;
@@ -12,16 +13,26 @@ export default function Header({ title, rightAction, className }: HeaderProps) {
     return (
         <header
             className={cn(
-                "sticky top-0 z-40 w-full flex items-center justify-between px-6 transition-all duration-300",
+                "sticky top-0 z-40 w-full flex items-center justify-between px-4 py-2 bg-card border-b border-border",
                 "h-[var(--header-height)]",
-                "bg-white/60 backdrop-blur-xl border-b border-white/20 shadow-sm",
                 className
             )}
         >
-            <h1 className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent truncate">
-                {title || "CouponMoa"}
+            <div className="flex size-12 shrink-0 items-center">
+                <Menu className="text-foreground" />
+            </div>
+
+            <h1 className="text-foreground text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+                {title || "내 쿠폰함"}
             </h1>
-            <div className="flex items-center gap-3">{rightAction}</div>
+
+            <div className="flex w-12 items-center justify-end">
+                {rightAction || (
+                    <button className="flex items-center justify-center size-10 rounded-lg text-foreground">
+                        <Bell />
+                    </button>
+                )}
+            </div>
         </header>
     );
 }
