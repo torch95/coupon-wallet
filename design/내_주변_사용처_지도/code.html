@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CouponMoa - Nearby Coupon Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background-color: #48D1CC;
+      animation: ripple-animation 2.5s infinite;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes ripple-animation {
+      0% {
+        transform: scale(0.5);
+        opacity: 0.6;
+      }
+      100% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#FF7A00",
+            "secondary": "#2C3E50",
+            "accent": "#48D1CC",
+            "background-light": "#f6f8f6",
+            "background-dark": "#102216",
+          },
+          fontFamily: {
+            "display": ["Manrope", "Noto Sans KR", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-[100dvh] w-full flex-col group/design-root overflow-hidden">
+<!-- Map Background -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stylized, light-gray map of a city area." data-location="Seoul, South Korea" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbrznWz9qCcB6KbmV2YYxk-dXdbACaLc9BBmoGgzr2i4qUwztNqqP2fUDHglGYQfdGavHAouB_4o38138USq8zJ0KV-RSuzw5dqcoRn9_MK9J7VLjuPj7ymdyztWK8Q9BhalQzde5tj052T3IS6HmhBAK88CXFI-oOZwzt1-LHe30AgY9UAdQLEWzzvGbx1oXa7C1PHyP4clYkpflHXoJzvjd-_oXYtT382nn-1_bdEBv0OEwAzLr3_fpyZufV3zE59hbzLcp7wpHA');">
+<!-- Store Pins & Geofence Indicators -->
+<div class="absolute top-[35%] left-[50%] -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex flex-col items-center">
+<!-- Geofence Ripple Effect -->
+<div class="ripple" style="width: 40px; height: 40px; animation-delay: 0s;"></div>
+<div class="ripple" style="width: 40px; height: 40px; animation-delay: 1.25s;"></div>
+<!-- Store Pin -->
+<div class="relative z-10 flex h-10 w-10 flex-col items-center justify-center">
+<div class="absolute bottom-full mb-1 flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-sm font-bold text-white shadow-lg">2</div>
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+<div class="absolute top-[60%] left-[20%]">
+<div class="relative flex flex-col items-center">
+<div class="relative z-10 flex h-10 w-10 flex-col items-center justify-center">
+<div class="absolute bottom-full mb-1 flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-sm font-bold text-white shadow-lg">1</div>
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+<div class="absolute top-[55%] left-[80%]">
+<div class="relative flex flex-col items-center">
+<div class="relative z-10 flex h-10 w-10 flex-col items-center justify-center">
+<div class="absolute bottom-full mb-1 flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-sm font-bold text-white shadow-lg">3</div>
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Map UI Overlays -->
+<div class="relative flex h-full flex-1 flex-col justify-between p-4 @container">
+<!-- Search Bar -->
+<label class="flex flex-col min-w-40 h-12">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full shadow-lg">
+<div class="text-secondary/60 flex border-none bg-white dark:bg-background-dark dark:text-background-light/60 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-secondary dark:text-background-light focus:outline-0 focus:ring-0 border-none bg-white dark:bg-background-dark focus:border-none h-full placeholder:text-secondary/60 dark:placeholder:text-background-light/60 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="지역 또는 매장명 검색" value=""/>
+</div>
+</label>
+<!-- Map Controls -->
+<div class="flex flex-col items-end gap-3 self-end">
+<div class="flex flex-col gap-0.5">
+<button class="flex size-10 items-center justify-center rounded-t-lg bg-white dark:bg-background-dark shadow-[0_2px_4px_rgba(0,0,0,0.1)] dark:shadow-none dark:border dark:border-white/10">
+<span class="material-symbols-outlined text-secondary dark:text-background-light">add</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-b-lg bg-white dark:bg-background-dark shadow-[0_2px_4px_rgba(0,0,0,0.1)] dark:shadow-none dark:border dark:border-white/10">
+<span class="material-symbols-outlined text-secondary dark:text-background-light">remove</span>
+</button>
+</div>
+<button class="flex size-10 items-center justify-center rounded-lg bg-white dark:bg-background-dark shadow-[0_2px_4px_rgba(0,0,0,0.1)] dark:shadow-none dark:border dark:border-white/10">
+<span class="material-symbols-outlined text-secondary dark:text-background-light">my_location</span>
+</button>
+</div>
+</div>
+<!-- Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full" id="bottom-sheet">
+<div class="flex flex-col items-stretch bg-white dark:bg-gray-800 rounded-t-xl shadow-[0_-4px_16px_rgba(0,0,0,0.1)] dark:shadow-none">
+<!-- Handle -->
+<div class="flex h-5 w-full items-center justify-center cursor-grab py-4">
+<div class="h-1 w-9 rounded-full bg-gray-200 dark:bg-gray-600"></div>
+</div>
+<!-- Store Header -->
+<div class="flex p-4 @container">
+<div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+<div class="flex gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg min-h-20 w-20 flex-shrink-0" data-alt="A circular logo with a green mermaid in the center, representing the Starbucks brand." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARY_USyH-HCu5PVZPMTdcwJtPASEJ6hbMPKcF8e_XJCeYJxDQOXN6O_tEbt34ZcRNZqChvBIG1brVozKPT3QUclzfCzbM23Ptiu5O6v8Sl7irDfV6E28BWaDQfjw2ndVxaBBZnM88QuGanb1cEmTV3ZkOG6sV9_uFJmuJLi_Mnh8E6V_b_VnaCiokolZMZTYyqnjf2-JIAlQ1LsIlhe4HOlAaoDOhNMCu7S8RmESiRJB_3R5OrjXhdS7Xr7Y3V8TKptyimZCKumWkQ"); background-color: #00704A; padding: 8px;'></div>
+<div class="flex flex-col justify-center">
+<p class="text-secondary dark:text-background-light text-[22px] font-bold leading-tight tracking-[-0.015em]">스타벅스 강남점</p>
+<p class="text-secondary/70 dark:text-background-light/70 text-base font-normal leading-normal">500m · 영업 중 09:00 ~ 22:00</p>
+</div>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] w-full max-w-[480px] @[480px]:w-auto mt-2 @[520px]:mt-0 gap-2">
+<span class="material-symbols-outlined text-sm">directions</span>
+<span class="truncate">길찾기</span>
+</button>
+</div>
+</div>
+<!-- Coupon Section Header -->
+<h3 class="text-secondary dark:text-background-light text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">보유 쿠폰 (2)</h3>
+<!-- Coupon List -->
+<div class="flex flex-col gap-3 p-4">
+<!-- Coupon Item 1 -->
+<div class="flex items-center gap-4 rounded-xl border border-gray-200 dark:border-gray-700 p-3 bg-white dark:bg-gray-800">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700">
+<span class="material-symbols-outlined text-primary text-3xl">coffee</span>
+</div>
+<div class="flex-grow">
+<p class="font-bold text-secondary dark:text-white">아메리카노 T사이즈 1잔</p>
+<p class="text-sm text-red-500">유효기간: 2024.12.31</p>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20">
+<span class="material-symbols-outlined text-primary text-base">check</span>
+</div>
+</div>
+<!-- Coupon Item 2 -->
+<div class="flex items-center gap-4 rounded-xl border border-gray-200 dark:border-gray-700 p-3 bg-white dark:bg-gray-800">
+<div class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700">
+<span class="material-symbols-outlined text-primary text-3xl">cake</span>
+</div>
+<div class="flex-grow">
+<p class="font-bold text-secondary dark:text-white">부드러운 생크림 카스텔라</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">유효기간: 2025.03.15</p>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20">
+<span class="material-symbols-outlined text-primary text-base">check</span>
+</div>
+</div>
+</div>
+<div class="h-5"></div>
+</div>
+</div>
+</div>
+</body></html>
